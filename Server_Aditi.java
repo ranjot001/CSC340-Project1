@@ -5,8 +5,6 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.SocketImpl;
 
 public class Server_Aditi{
     public static void main(String[] args, SocketImpl port) {
@@ -41,15 +39,12 @@ public class Server_Aditi{
                     bufferedWriter.newLine();
                     bufferedWriter.flush();
 
-                    if (msgFromClient.equalsIgnoreCase("BYE")){
-                        break;
-                    }
+                    if (msgFromClient.equalsIgnoreCase("BYE")) {
+                            System.out.println("Closing connection (BYE received).");
+                            break;
 
+                } finally {
                     socket.close();
-                    inputStreamReader.close();
-                    outputStreamWriter.close();
-                    bufferedReader.close();
-                    bufferedWriter.close();
                 }
 
             } catch (IOException e) {
